@@ -13,7 +13,7 @@ describe('Counter Store', () => {
     expect(counter.count).toBe(0)
   })
 
-  it('double the count double the value', () => {
+  it('computes double count from count', () => {
     const counter = useCounterStore()
 
     expect(counter.doubleCount).toBe(0)
@@ -29,17 +29,18 @@ describe('Counter Store', () => {
     increment()
     // count is now a ref so dereference with value
     expect(count.value).toBe(1)
+    expect(doubleCount.value).toBe(2)
   })
 
   it('decrements count by 1', () => {
     const counter = useCounterStore()
-    const { count, doubleCount } = storeToRefs(counter)
+    const { count } = storeToRefs(counter)
     const { decrement } = counter
 
-    counter.$patch({ count: 10 })
+    counter.$patch({ count: 1 })
     decrement()
     // count is now a ref so dereference with value
-    expect(count.value).toBe(9)
+    expect(count.value).toBe(0)
   })
 
   it('count cannot go lower than 0', () => {
