@@ -8,7 +8,7 @@ export const useCounterStore = defineStore('counter', () => {
     count.value++
   }
   function decrement() {
-    if (count.value > 0) {
+    if (count.value > 1) {
       count.value--
     }
   }
