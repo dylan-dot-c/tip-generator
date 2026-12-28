@@ -37,6 +37,13 @@ const useFormStore = defineStore('form-data', () => {
     }
   }
 
+  const tipPercentage = computed({
+    get: () => data.tipPercentage,
+    set: (value: number) => {
+      data.tipPercentage = Math.max(0, value)
+    }
+  })
+
   const tipPerPerson = computed(() => {
     let percent = 0
     if (data.useCustom) {
@@ -53,6 +60,7 @@ const useFormStore = defineStore('form-data', () => {
     }
     return checkFinite(value)
   })
+
   const perPersonPay = computed(() => {
     const value = data.bill / data.persons + tipPerPerson.value
     return checkFinite(value)
@@ -66,7 +74,7 @@ const useFormStore = defineStore('form-data', () => {
     data.useCustom = false
   }
 
-  return { data, tipPerPerson, perPersonPay, reset }
+  return { data, tipPerPerson, perPersonPay, tipPercentage, reset }
 })
 
 export default useFormStore
