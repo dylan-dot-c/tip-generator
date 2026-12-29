@@ -1,4 +1,4 @@
-import { setActivePinia, createPinia, storeToRefs } from 'pinia'
+import { setActivePinia, createPinia } from 'pinia'
 import useFormStore from '@/stores/form'
 
 const data = {
@@ -37,6 +37,16 @@ describe('Form Store', () => {
     })
 
     expect(store.perPersonPay).toBe(550)
+
+    store.$patch({
+      data: {
+        bill: 65.89,
+        persons: 4,
+        tipPercentage: 9
+      }
+    })
+
+    expect(store.perPersonPay).toBeCloseTo(17.95, 1)
   })
 
   it('uses custom tip when selected', () => {
@@ -66,7 +76,7 @@ describe('Form Store', () => {
     })
 
     expect(store.tipPerPerson).toBe(0)
-    expect(store.perPersonPay).toBeCloseTo(129 / 3)
+    expect(store.perPersonPay).toBeCloseTo(43)
   })
 
   it('uses no tip when tip is zero(0)', () => {
@@ -83,6 +93,7 @@ describe('Form Store', () => {
     })
 
     expect(store.tipPerPerson).toBe(0)
+    expect(store.perPersonPay).toBe(50)
   })
 
   it('uses normal tip when no custom tip is selected', () => {
@@ -97,5 +108,52 @@ describe('Form Store', () => {
         useCustom: false
       }
     })
+
+    expect(store.tipPerPerson).toBe(12)
+    expect(store.perPersonPay).toBe(72)
+  })
+
+  it("Doesn't compute when dividing by 0", () => {
+    const store = useFormStore()
+
+    store.$patch({
+      data: {
+        bill: 100,
+        persons: 0,
+        tipPercentage: 20,
+        customPercentage: 10,
+        useCustom: false
+      }
+    })
+
+    // make sure to use tipPerPerson to trigger the computed value
+
+    expect(store.tipPerPerson).toBe(0)
+    expect(store.data.error.persons).toEqual("Can't be zero")
+  })
+
+  it('checks that zeros values return 0', () => {
+    const store = useFormStore()
+
+    store.$patch({
+      data: {
+        bill: 0,
+        persons: 0,
+        tipPercentage: 0,
+        customPercentage: 0,
+        useCustom: false
+      }
+    })
+
+    expect(store.perPersonPay).toBe(0)
+    expect(store.tipPerPerson).toBe(0)
+  })
+
+  it('resets the data', () => {
+    const store = useFormStore()
+
+    store.reset()
+
+    expect(store.data).toStrictEqual(data)
   })
 })

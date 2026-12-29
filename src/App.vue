@@ -25,11 +25,7 @@ const enableCustomTip = () => {
 <template>
   <HeaderLogo />
   <main class="bg-white md:rounded-3xl rounded-t-3xl rounded-b-none mt-10 xl:max-w-4xl m-auto p-8">
-    <form
-      class="space-y-4 md:space-y-0 md:grid md:grid-cols-2 md:gap-10"
-      @submit.prevent
-      :key="data.tipPercentage"
-    >
+    <form class="space-y-4 md:space-y-0 md:grid md:grid-cols-2 md:gap-10" @submit.prevent>
       <div class="space-y-4">
         <div>
           <IconInput icon="dollar" name="bill" label="Bill" />
@@ -51,10 +47,10 @@ const enableCustomTip = () => {
               {{ number }}%
             </button>
             <input
+              ref="customInput"
               type="number"
               min="0"
               placeholder="Custom"
-              v-model="data.tipPercentage"
               @click="enableCustomTip"
               :class="{ 'border-strong-cyan border-2 ': data.useCustom }"
             />
