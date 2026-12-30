@@ -52,6 +52,7 @@ const enableCustomTip = () => {
               min="0"
               placeholder="Custom"
               @click="enableCustomTip"
+              v-model="data.customPercentage"
               :class="{ 'border-strong-cyan border-2 ': data.useCustom }"
             />
           </div>
