@@ -1,7 +1,6 @@
 import { render, fireEvent, screen } from '@testing-library/vue'
 import App from '@/App.vue'
 import { createPinia } from 'pinia'
-import useFormStore from '@/stores/form'
 
 describe('App renders', () => {
   beforeEach(() => {
