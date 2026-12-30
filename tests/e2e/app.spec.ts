@@ -25,8 +25,8 @@ test('calculates a custom tip', async ({ page }) => {
   await page.getByPlaceholder('Custom').click()
   await page.getByPlaceholder('Custom').fill('9')
 
-  expect(page.getByText('$54.50'))
-  expect(page.getByText('$4.50'))
+  expect(page.getByText('$54.50')).toBeVisible()
+  expect(page.getByText('$4.50')).toBeVisible()
 })
 
 test('shows error for 0 persons', async ({ page }) => {
